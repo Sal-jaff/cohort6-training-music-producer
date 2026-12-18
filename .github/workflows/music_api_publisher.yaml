@@ -1,0 +1,33 @@
+name: music-api-publisher
+
+on:
+  push:
+    paths:
+      - '.github/workflows/music_api_publisher.yaml'
+      - 'functions/music_api_publisher/**'
+      - 'domain.properties'
+    branches-ignore:
+      - 'release'
+  pull_request:
+    paths:
+      - '.github/workflows/music_api_publisher.yaml'
+      - 'functions/music_api_publisher/**'
+      - 'domain.properties'
+    branches-ignore:
+      - 'release'
+
+  workflow_dispatch:
+
+
+jobs:
+  python-music-api-publisher:
+    uses: ucl-isd/python-easikit-core/.github/workflows/python-core-workflow.yaml@release
+    with:
+      FUNCTION_NAME: music_api_publisher
+    secrets:
+      AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}}
+      AWS_SECRET_ACCESS_KEY: ${{secrets.AWS_SECRET_ACCESS_KEY}}
+      EASIKIT_PRIVATE_KEY: ${{secrets.EASIKIT_PRIVATE_KEY}}
+      VAULT_KEY: ${{secrets.VAULT_KEY}}
+      SONAR_TOKEN: ${{secrets.SONARCLOUD_TOKEN}}
+      SONAR_PROVISION_TOKEN: ${{secrets.SONAR_PROVISION_TOKEN}}
