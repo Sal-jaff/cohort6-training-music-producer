@@ -1,0 +1,38 @@
+name: deploy-default-eng
+
+on:
+  push:
+    paths:
+      - ".github/workflows/deploy_default_eng.yaml"
+      - "terraform/default/modules/**"
+      - "terraform/default/targets/eng/**"
+      - "terraform/default/deploy.properties"
+    # only attempts merges for stable branches
+    # when merging to the main brainch for that env
+    ##STABLE_ENVS## branches:
+    ##STABLE_ENVS##   - main # stable branch
+
+  pull_request:
+    paths:
+      - ".github/workflows/deploy_default_eng.yaml"
+      - "terraform/default/modules/**"
+      - "terraform/default/targets/eng/**"
+      - "terraform/default/deploy.properties"
+
+  workflow_dispatch:
+
+jobs:
+  deploy-default-eng:
+    uses: ucl-isd/python-easikit-core/.github/workflows/deploy-core-workflow.yaml@release
+    with:
+      DEPLOY_MODULE: default
+      DEPLOY_TARGET: eng
+      ENVIRONMENT_TYPE: nonprod
+      AUTO_DESTROY: true
+      SKIP_APPLY: false
+      CAT_UPLOAD: false
+    secrets:
+      AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}}
+      AWS_SECRET_ACCESS_KEY: ${{secrets.AWS_SECRET_ACCESS_KEY}}
+      EASIKIT_PRIVATE_KEY: ${{secrets.EASIKIT_PRIVATE_KEY}}
+      VAULT_KEY: ${{secrets.VAULT_KEY}}
