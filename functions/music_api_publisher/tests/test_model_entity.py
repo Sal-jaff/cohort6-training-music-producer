@@ -16,10 +16,15 @@ class SongTestCase(unittest.TestCase):
 
 
     def test_model_song_retrieve(self):
+        
+        if "SKIP_INTEGRATION_TESTS" in os.environ: print("skipped ..."); return
         r=song.retrieve()
 
         self.assertIsInstance(r,list, "Should retunn list of entities")
         self.assertEqual(len(r),200, "Should return 200 entities")
+
+        self.assertIn("identifier", r[0],"Records should include identifier field")
+        self.assertIn("artist", r[100], "Records should include art field")
 
     def test_model_song_process_response(self):
         data = {

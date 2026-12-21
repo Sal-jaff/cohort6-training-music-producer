@@ -1,0 +1,37 @@
+{
+    "version": "2.0",
+    "routeKey": "GET /song",
+    "rawPath": "/song",
+    "rawQueryString": "",
+    "headers": {
+        "accept": "*/*",
+        "accept-encoding": "gzip, deflate, zstd",
+        "content-length": "0",
+        "content-type": "application/json",
+        "host": "easikit.mesh.ucl.ac.uk",
+        "user-agent": "python-requests/2.34.2",
+        "x-amzn-trace-id": "Root=1-6b290e82-591c56bd641ec36e7640b40d",
+        "x-forwarded-for": "128.41.54.36",
+        "x-forwarded-port": "443",
+        "x-forwarded-proto": "https"
+    },
+    "requestContext": {
+        "accountId": "008972947602",
+        "apiId": "lm0mkgqukk",
+        "domainName": "easikit.mesh.ucl.ac.uk",
+        "domainPrefix": "easikit",
+        "http": {
+            "method": "GET",
+            "path": "/status/o/song",
+            "protocol": "HTTP/1.1",
+            "sourceIp": "128.41.54.36",
+            "userAgent": "python-requests/2.34.2"
+        },
+        "requestId": "Iu80cgkrrPEEP5w=",
+        "routeKey": "GET /song",
+        "stage": "$default",
+        "time": "21/Dec/2026:11:33:22 +0000",
+        "timeEpoch": 1797852802386
+    },
+    "isBase64Encoded": false
+}

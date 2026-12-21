@@ -1,0 +1,86 @@
+{
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": "#/definitions/Welcome",
+    "definitions": {
+        "Welcome": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "response": {
+                    "$ref": "#/definitions/Response"
+                }
+            },
+            "required": [
+                "response"
+            ],
+            "title": "Welcome"
+        },
+        "Response": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "song_collection": {
+                    "$ref": "#/definitions/SongCollection"
+                }
+            },
+            "required": [
+                "song_collection"
+            ],
+            "title": "Response"
+        },
+        "SongCollection": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "song": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/Song"
+                    }
+                }
+            },
+            "required": [
+                "song"
+            ],
+            "title": "SongCollection"
+        },
+        "Song": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "identifier": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "artist": {
+                    "$ref": "#/definitions/Artist"
+                }
+            },
+            "required": [
+                "artist",
+                "identifier",
+                "name"
+            ],
+            "title": "Song"
+        },
+        "Artist": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "identifier": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "identifier",
+                "name"
+            ],
+            "title": "Artist"
+        }
+    }
+}

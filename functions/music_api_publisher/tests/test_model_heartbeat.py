@@ -22,5 +22,5 @@ class HeartbeatTestCase(unittest.TestCase):
         # no input needed for heartbeat response
         r = heartbeat.heartbeat()
 
-        self.assertIn("status", r, "Retrieve should include message field")
-        self.assertEqual(r["status"], "EASIKIT_API_TEMPLATE", "Should return status")
+        self.assertIn("backend", r, "Retrieve should include message field")
+        self.assertEqual(r["backend"], os.environ["BACKEND_URI"], "Should return status")

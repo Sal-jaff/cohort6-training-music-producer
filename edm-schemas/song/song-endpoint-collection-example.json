@@ -1,0 +1,24 @@
+{
+  "response": {
+    "song_collection": {
+      "song": [
+        {
+          "identifier": "<DATA.sng_id>",
+          "name": "<DATA.sng_name>",
+          "artist": {
+            "identifier": "<DATA.art_id>",
+            "name": "<DATA.art_name>"
+          }
+        },
+        {
+          "identifier": "<DATA.sng_id>",
+          "name": "<DATA.sng_name>",
+          "artist": {
+            "identifier": "<DATA.art_id>",
+            "name": "<DATA.art_name>"
+          }
+        }
+      ]
+    }
+  }
+}

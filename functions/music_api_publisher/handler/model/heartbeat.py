@@ -1,11 +1,11 @@
-import logging
+import logging,os
 logger = logging.getLogger()
 
 # easikit imports
 from easiutils import exceptions as er
 
 # project specific imports
-from handler.utils import utils
+
 
 
 # the model package should be a set of files, each of which is responsible
@@ -21,6 +21,6 @@ def heartbeat():
     to ensure a basic monitor would know if this API was misbehaving
     for this template, it just returns the basic config
     '''
-    rslt = { "status": utils.getstatus() }
+    rslt = { "backend": os.environ["BACKEND_URI"] }
 
     return rslt
