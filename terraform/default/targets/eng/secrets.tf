@@ -22,6 +22,7 @@ data "ansiblevault_path" "client_secret" {
 locals {
   config_secrets = {
     #DB_PASSWORD = sensitive(data.ansiblevault_path.db_password.value)
+    CLIENT_SECRET = sensitive(data.ansiblevault_path.client_secret.value)
   }
 
 }

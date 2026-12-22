@@ -6,7 +6,7 @@
 module "lambda" {
   source      = "git@github.com:ucl-isd/easikit-terraform-lambda.git//module?ref=v2"
 
-
+  secrets_permissions   = local.secrets_map
 
   # the propogated from the terraform.tfvars.json config element, all mandatory
   func_name             = local.config.func_name         # (from target tfvars)

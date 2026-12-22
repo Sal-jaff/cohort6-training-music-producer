@@ -6,9 +6,14 @@ import os
 from easiutils import exceptions as er
 from easireqs import tokens
 
+from awsutils import secrets
+
 def retrieve():
+
+    client_secret = secrets.get_secret("CLIENT_SECRET")
     # generate JWT and add to header for API
-    token = tokens.azure_token()["access_token"]
+    token = tokens.azure_token( client_secret=client_secret )["access_token"]
+
     headers = { "Authorization": "Bearer " + token}         
 
     # generate URI and call API
